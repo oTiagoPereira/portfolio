@@ -1,42 +1,42 @@
 'use client';
 
+import { Fragment } from 'react';
 import { useLocale } from 'next-intl';
-import { useRouter, usePathname } from '@/i18n/routing';
-import { useTransition } from 'react';
+import { getPathname, usePathname } from '@/i18n/routing';
+
+const LOCALES = [
+  { code: 'pt', name: 'Português' },
+  { code: 'en', name: 'English' },
+] as const;
 
 export function LocaleSwitcher() {
   const locale = useLocale();
-  const router = useRouter();
   const pathname = usePathname();
-  const [isPending, startTransition] = useTransition();
-
-  function onSelectChange(nextLocale: string) {
-    startTransition(() => {
-      router.replace(pathname, { locale: nextLocale });
-    });
-  }
 
   return (
     <div className="flex items-center gap-2">
-      <button
-        onClick={() => onSelectChange('pt')}
-        className={`text-xs font-bold transition-colors ${
-          locale === 'pt' ? 'text-primary' : 'text-muted-foreground hover:text-foreground'
-        }`}
-        disabled={isPending}
-      >
-        PT
-      </button>
-      <span className="text-muted-foreground/30 text-xs">|</span>
-      <button
-        onClick={() => onSelectChange('en')}
-        className={`text-xs font-bold transition-colors ${
-          locale === 'en' ? 'text-primary' : 'text-muted-foreground hover:text-foreground'
-        }`}
-        disabled={isPending}
-      >
-        EN
-      </button>
+      {LOCALES.map(({ code, name }, i) => (
+        <Fragment key={code}>
+          {i > 0 && (
+            <span aria-hidden="true" className="text-xs text-muted-foreground/30">|</span>
+          )}
+          {/* <a> em vez de Link: a navegação no cliente recria o layout raiz e seus scripts, que o React não executa. */}
+          <a
+            href={getPathname({ href: pathname, locale: code })}
+            lang={code}
+            hrefLang={code}
+            aria-label={`${code.toUpperCase()}, ${name}`}
+            aria-current={locale === code ? 'true' : undefined}
+            className={`inline-flex min-h-6 min-w-6 items-center justify-center text-xs font-bold transition-colors ${
+              locale === code
+                ? 'text-primary underline underline-offset-4'
+                : 'text-muted-foreground hover:text-foreground'
+            }`}
+          >
+            {code.toUpperCase()}
+          </a>
+        </Fragment>
+      ))}
     </div>
   );
 }

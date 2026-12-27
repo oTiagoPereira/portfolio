@@ -4,44 +4,62 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Mail } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/icons";
+import { Button } from "@/components/ui/button";
+import { hasVisited, markVisited } from "@/lib/visit";
 import { useTranslations } from "next-intl";
+
+type Phase = "logo" | "welcome" | "exit" | "done";
+
+const NEXT_PHASE: Record<Exclude<Phase, "done">, { phase: Phase; delay: number }> = {
+  logo: { phase: "welcome", delay: 2000 },
+  welcome: { phase: "exit", delay: 2500 },
+  exit: { phase: "done", delay: 800 },
+};
 
 export function TerminalLoader() {
   const t = useTranslations("TerminalLoader");
-  const [isVisible, setIsVisible] = useState(true);
-  const [isExiting, setIsExiting] = useState(false);
-  const [phase, setPhase] = useState<"logo" | "welcome" | "exit">("logo");
+  const [phase, setPhase] = useState<Phase>("logo");
+  const isOpen = phase !== "done";
+  const isExiting = phase === "exit";
 
   useEffect(() => {
-    const hasVisited = sessionStorage.getItem("hasVisited");
-
-    if (hasVisited) {
+    if (hasVisited() || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      setIsVisible(false);
-    } else {
-      document.body.style.overflow = "hidden";
-
-      const timer1 = setTimeout(() => setPhase("welcome"), 2000);
-      const timer2 = setTimeout(() => {
-        setPhase("exit");
-        setIsExiting(true);
-        const exitTimer = setTimeout(() => {
-          setIsVisible(false);
-          document.body.style.overflow = "";
-          sessionStorage.setItem("hasVisited", "true");
-        }, 800);
-        return () => clearTimeout(exitTimer);
-      }, 4500);
-
-      return () => {
-        clearTimeout(timer1);
-        clearTimeout(timer2);
-        document.body.style.overflow = "";
-      };
+      setPhase("done");
     }
   }, []);
 
-  if (!isVisible) return null;
+  useEffect(() => {
+    if (phase === "done") {
+      markVisited();
+      return;
+    }
+
+    const next = NEXT_PHASE[phase];
+    const timer = setTimeout(() => setPhase(next.phase), next.delay);
+    return () => clearTimeout(timer);
+  }, [phase]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const page = document.querySelectorAll<HTMLElement>("[data-page-content]");
+    const skipOnEscape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setPhase("exit");
+    };
+
+    document.body.style.overflow = "hidden";
+    page.forEach((element) => (element.inert = true));
+    window.addEventListener("keydown", skipOnEscape);
+
+    return () => {
+      document.body.style.overflow = "";
+      page.forEach((element) => (element.inert = false));
+      window.removeEventListener("keydown", skipOnEscape);
+    };
+  }, [isOpen]);
+
+  if (!isOpen) return null;
 
   return (
     <div
@@ -124,7 +142,7 @@ export function TerminalLoader() {
             {/* Welcome Text */}
             <div className="flex flex-col items-center text-center">
               <div className="overflow-hidden">
-                <motion.h2
+                <motion.p
                   initial={{ y: "100%" }}
                   animate={phase !== "logo" ? { y: 0 } : { y: "100%" }}
                   transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
@@ -135,7 +153,7 @@ export function TerminalLoader() {
                       {word}{" "}
                     </span>
                   ))}
-                </motion.h2>
+                </motion.p>
               </div>
 
               <motion.div
@@ -171,7 +189,7 @@ export function TerminalLoader() {
             animate={{ opacity: 1 }}
             className="absolute bottom-12 flex items-center gap-2 text-xs font-mono tracking-widest text-muted-foreground uppercase"
           >
-            <span>Loading Experience</span>
+            <span>{t("loading")}</span>
             <motion.span
               animate={{ opacity: [0, 1, 0] }}
               transition={{ repeat: Infinity, duration: 1.5 }}
@@ -179,6 +197,13 @@ export function TerminalLoader() {
               ...
             </motion.span>
           </motion.div>
+      <Button
+        variant="outline"
+        onClick={() => setPhase("exit")}
+        className="absolute right-6 top-6"
+      >
+        {t("skip")}
+      </Button>
     </div>
   );
 }

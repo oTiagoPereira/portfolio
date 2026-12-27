@@ -15,7 +15,7 @@ Um portfólio de alta performance, minimalista e focado em experiência do usuá
 
 ##  Tech Stack
 
-- **Framework:** [Next.js 15](https://nextjs.org/) (App Router)
+- **Framework:** [Next.js 16](https://nextjs.org/) (App Router)
 - **Linguagem:** [TypeScript](https://www.typescriptlang.org/)
 - **Estilização:** [Tailwind CSS](https://tailwindcss.com/)
 - **Componentes UI:** [Shadcn/UI](https://ui.shadcn.com/)
@@ -41,12 +41,29 @@ Um portfólio de alta performance, minimalista e focado em experiência do usuá
    RESEND_API_KEY=re_sua_chave
    CONTACT_EMAIL=seu-email@dominio.com
    GITHUB_TOKEN=seu_token_github (opcional para aumentar limite de rate limit)
+   NEXT_PUBLIC_TURNSTILE_SITE_KEY=sua_site_key (captcha; vazio = desligado em desenvolvimento)
+   TURNSTILE_SECRET_KEY=sua_secret_key (captcha; obrigatória em produção na Vercel)
    ```
 
 4. **Inicie o servidor de desenvolvimento:**
    ```bash
    npm run dev
    ```
+
+5. **Rode os testes:**
+   ```bash
+   npm test
+   ```
+
+##  Deploy (Vercel)
+
+1. Em **Settings → Environment Variables**, cadastre `RESEND_API_KEY`, `CONTACT_EMAIL`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` e, opcionalmente, `GITHUB_TOKEN`.
+2. Faça um novo deploy sempre que alterar `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, pois ela é embutida no build.
+3. Em **Firewall → Configure → New Rule**, crie o limite de envios do formulário:
+   - **If:** Request Path, Equals, `/api/contact`
+   - **Then:** Rate Limit, Fixed Window, 10 minutos, 20 requisições, chave IP, ação 429
+   - O limite é folgado porque a regra conta também as tentativas com erro; o código bloqueia após 5 envios válidos.
+   - Salve e clique em **Review Changes → Publish**.
 
 ##  Estrutura do Projeto
 

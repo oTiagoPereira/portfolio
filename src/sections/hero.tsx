@@ -1,12 +1,11 @@
 "use client";
 
-import { useState } from "react";
 import { motion, Variants } from "framer-motion";
 import { ArrowDown, Download } from "lucide-react";
 import { SiReact, SiNodedotjs, SiTypescript, SiJavascript, SiTailwindcss, SiNextdotjs, SiFigma, SiExpress } from "react-icons/si";
 import { LogoSlider } from "@/components/logo-slider";
 import { GitHubIcon, LinkedInIcon } from "@/components/icons";
-import { Typewriter } from "@/components/typewriter";
+import { ScrambleText } from "@/components/scramble-text";
 import { personalInfo } from "@/data/portfolio";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -27,21 +26,12 @@ const logos = [
 export function Hero() {
   const t = useTranslations('Hero');
 
-  const [isFirstVisit] = useState(() => {
-    if (typeof window !== "undefined") {
-      return !sessionStorage.getItem("hasVisited");
-    }
-    return false;
-  });
-
-  const baseDelay = isFirstVisit ? 4.6 : 0.1;
-
   const containerVariants: Variants = {
     hidden: { opacity: 0 },
     show: {
       opacity: 1,
       transition: {
-        delayChildren: baseDelay,
+        delayChildren: 0.1,
         staggerChildren: 0.2,
       },
     },
@@ -61,7 +51,7 @@ export function Hero() {
     show: { 
       opacity: 1, 
       y: 0, 
-      transition: { duration: 1.2, type: "spring", bounce: 0.3, delay: baseDelay + 0.3 } 
+      transition: { duration: 1.2, type: "spring", bounce: 0.3, delay: 0.4 } 
     },
   };
 
@@ -100,8 +90,8 @@ export function Hero() {
               variants={itemVariants}
               className={roleClasses}
             >
-              <Typewriter 
-                phrases={t.raw('roles')} 
+              <ScrambleText 
+                text={t('role')} 
                 className="text-primary font-bold"
               />
             </motion.div>
@@ -172,10 +162,9 @@ export function Hero() {
                 alt={personalInfo.name}
                 fill
                 className="object-cover"
-                priority
-                unoptimized
-                quality={100}
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px"
+                preload
+                fetchPriority="high"
+                sizes="(max-width: 1023px) 100vw, 600px"
               />
             </div>
           </motion.div>
@@ -183,7 +172,7 @@ export function Hero() {
       </div>
 
       <div className="relative z-10 w-full bg-background/40 backdrop-blur-md">
-        <LogoSlider logos={logos} speed={30} direction="left" />
+        <LogoSlider logos={logos} speed={30} direction="left" pauseLabel={t('pauseLogos')} playLabel={t('playLogos')} />
       </div>
     </section>
   );

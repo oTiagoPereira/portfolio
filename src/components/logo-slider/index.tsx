@@ -1,6 +1,8 @@
 "use client";
 
 import * as React from "react";
+import { Pause, Play } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import styles from "./logo-slider.module.css";
 
@@ -9,6 +11,8 @@ export interface LogoSliderProps {
   speed?: number;
   direction?: "left" | "right";
   className?: string;
+  pauseLabel: string;
+  playLabel: string;
 }
 
 export const LogoSlider = ({
@@ -16,19 +20,25 @@ export const LogoSlider = ({
   speed = 40,
   direction = "left",
   className,
+  pauseLabel,
+  playLabel,
 }: LogoSliderProps) => {
+  const [isPaused, setIsPaused] = React.useState(false);
   // Triplicate to ensure smooth infinite loop even on ultra-wide screens
   const displayLogos = [...logos, ...logos, ...logos];
 
   return (
+    <div className="relative">
     <div
+      aria-hidden="true"
       className={cn(styles.sliderContainer, className)}
       style={{ "--speed": `${speed}s` } as React.CSSProperties}
     >
       <div
         className={cn(
           styles.sliderTrack,
-          direction === "right" && styles.slideRight
+          direction === "right" && styles.slideRight,
+          isPaused && styles.paused
         )}
       >
         {displayLogos.map((logo, index) => (
@@ -42,6 +52,16 @@ export const LogoSlider = ({
           </div>
         ))}
       </div>
+    </div>
+      <Button
+        variant="ghost"
+        size="icon"
+        onClick={() => setIsPaused((paused) => !paused)}
+        aria-label={isPaused ? playLabel : pauseLabel}
+        className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground active:not-aria-[haspopup]:-translate-y-1/2 motion-reduce:hidden"
+      >
+        {isPaused ? <Play /> : <Pause />}
+      </Button>
     </div>
   );
 };

@@ -62,7 +62,7 @@
   --muted-foreground: #404040;
   --accent: #f59e0b;
   --accent-foreground: #ffffff;
-  --destructive: #ef4444;
+  --destructive: #b91c1c;
   --border: #d4d4d4;
   --input: #d4d4d4;
   --ring: #ff5600;
@@ -97,7 +97,7 @@
   --muted-foreground: #a3a3a3;
   --accent: #fbbf24;
   --accent-foreground: #0c0c0c;
-  --destructive: #7f1d1d;
+  --destructive: #f87171;
   --border: #2a2a2a;
   --input: #2a2a2a;
   --ring: #ff6a1f;
@@ -118,13 +118,16 @@
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring;
   }
   body {
     @apply bg-background text-foreground;
   }
   html {
-    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
+    }
     @apply font-sans;
   }
 }
@@ -176,59 +179,6 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: hsl(var(--muted-foreground));
-}
-
-/* LogoSlider - CSS Variables & Animations */
-.logo-slider {
-  --speed: 60;
-  --count: 8;
-  --blurs: 8;
-  --blur: 1;
-}
-
-.logo-slider__container {
-  mask: linear-gradient(90deg, transparent, black 15% 85%, transparent);
-  -webkit-mask: linear-gradient(90deg, transparent, black 15% 85%, transparent);
-}
-
-.logo-slider__blur > div {
-  z-index: var(--blur-index);
-  mask: linear-gradient(
-    90deg,
-    transparent calc(var(--blur-index) * calc((100 / var(--blurs)) * 1%)),
-    black calc((var(--blur-index) + 1) * calc((100 / var(--blurs)) * 1%)),
-    black calc((var(--blur-index) + 2) * calc((100 / var(--blurs)) * 1%)),
-    transparent calc((var(--blur-index) + 3) * calc((100 / var(--blurs)) * 1%))
-  );
-  backdrop-filter: blur(calc((var(--blur-index, 0) * var(--blur, 0)) * 1px));
-  -webkit-backdrop-filter: blur(calc((var(--blur-index, 0) * var(--blur, 0)) * 1px));
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .logo-slider__track {
-    gap: 0;
-  }
-  .logo-slider__item {
-    --duration: calc(var(--speed) * 1s);
-    --delay: calc((var(--duration) / var(--count)) * (var(--item-index, 0) * -1));
-    --origin-x: calc(((var(--count) - var(--item-index)) + var(--inset, 0)) * 100%);
-    --destination-x: calc((var(--item-index) + 1 + var(--outset, 0)) * -100%);
-    animation: logo-slider-slide var(--duration) var(--delay) infinite linear;
-    translate: var(--origin-x) 0;
-  }
-  @keyframes logo-slider-slide {
-    100% {
-      translate: var(--destination-x) 0;
-    }
-  }
-}
-
-.logo-slider__container[data-direction="right"] .logo-slider__item {
-  animation-direction: reverse;
-}
-
-.logo-slider__container[data-pause-on-hover="true"]:hover .logo-slider__item {
-  animation-play-state: paused;
 }
 
 .skip-loader #terminal-loader {

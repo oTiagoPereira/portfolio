@@ -17,19 +17,19 @@ import { personalInfo } from "@/data/portfolio";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { useTranslations } from 'next-intl';
 
-interface GitHubRepo {
+export interface GitHubRepo {
   id: number;
   name: string;
-  description: string;
+  description: string | null;
   html_url: string;
   stargazers_count: number;
   forks_count: number;
-  language: string;
+  language: string | null;
   topics: string[];
   homepage?: string | null;
 }
 
-interface GitHubUser {
+export interface GitHubUser {
   public_repos: number;
   followers: number;
 }
@@ -42,6 +42,7 @@ export function GitHubContent({
   user: GitHubUser | null;
 }) {
   const t = useTranslations('Projects');
+  const tGitHub = useTranslations('GitHub');
   const { ref, isInView, staggerVariants } = useScrollAnimation();
 
   const cardClasses = "group relative flex h-full flex-col overflow-hidden border-border/40 bg-background/50 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/20 hover:shadow-xl hover:shadow-primary/5";
@@ -52,8 +53,8 @@ export function GitHubContent({
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeader
           label="GitHub"
-          title="Código aberto"
-          description="Meus repositórios mais recentes no GitHub."
+          title={tGitHub('title')}
+          description={tGitHub('description')}
         />
 
         {user && (
@@ -62,14 +63,14 @@ export function GitHubContent({
               <p className="text-2xl font-bold text-foreground">
                 {user.public_repos}
               </p>
-              <p className="text-xs text-muted-foreground">Repositórios</p>
+              <p className="text-xs text-muted-foreground">{tGitHub('repositories')}</p>
             </div>
             <div className="h-10 w-px bg-border" />
             <div>
               <p className="text-2xl font-bold text-foreground">
                 {user.followers}
               </p>
-              <p className="text-xs text-muted-foreground">Seguidores</p>
+              <p className="text-xs text-muted-foreground">{tGitHub('followers')}</p>
             </div>
           </div>
         )}
@@ -93,7 +94,7 @@ export function GitHubContent({
                 </CardHeader>
                 <CardContent className="flex-1 pb-6">
                   <p className="text-[0.9375rem] leading-relaxed text-muted-foreground/90">
-                    {repo.description || "Sem descrição"}
+                    {repo.description || tGitHub('noDescription')}
                   </p>
                 </CardContent>
                 <CardFooter className="flex flex-col items-start gap-6 border-t border-border/40 bg-muted/5 py-6">
@@ -158,7 +159,7 @@ export function GitHubContent({
             className={cn(buttonVariants({ variant: "outline" }), "rounded-full")}
           >
             <GitHubIcon className="mr-2 size-4" />
-            Ver todos no GitHub
+            {tGitHub('viewAll')}
           </a>
         </motion.div>
       </div>

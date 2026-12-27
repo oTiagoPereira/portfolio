@@ -41,7 +41,7 @@ export function Stack() {
   const { ref, isInView, staggerVariants } = useScrollAnimation();
   const categories = Object.keys(categoryConfig) as Skill["category"][];
 
-  const categoryLabelClasses = "text-sm sm:text-base font-semibold uppercase tracking-wider text-muted-foreground/70";
+  const categoryLabelClasses = "text-sm sm:text-base font-semibold uppercase tracking-wider text-muted-foreground";
   const categoryContainerClasses = "space-y-12";
 
   return (
@@ -55,7 +55,9 @@ export function Stack() {
 
         <div ref={ref} className={categoryContainerClasses}>
           {categories.map((category, catIndex) => {
-            const categorySkills = skills.filter((s) => s.category === category);
+            const categorySkills = skills
+              .filter((s) => s.category === category)
+              .sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
             if (categorySkills.length === 0) return null;
             const config = categoryConfig[category];
 
@@ -72,16 +74,21 @@ export function Stack() {
                   <div className={cn("flex size-9 sm:size-10 items-center justify-center rounded-md border border-border/50 bg-background/50 backdrop-blur-sm", config.color.split(" ")[2])}>
                     {config.icon}
                   </div>
-                  <span className={categoryLabelClasses}>
+                  <h3 className={categoryLabelClasses}>
                     {t(`categories.${category}`)}
-                  </span>
+                  </h3>
                 </div>
                 <div className="flex flex-wrap gap-3">
                   {categorySkills.map((skill) => (
                     <Badge
                       key={skill.name}
                       variant="outline"
-                      className="h-auto px-4 py-2 text-sm sm:text-base font-medium transition-all hover:border-primary/50 hover:bg-primary/5 hover:text-primary cursor-default"
+                      className={cn(
+                        "h-auto cursor-default",
+                        skill.featured
+                          ? "border-primary/40 bg-primary/10 px-4 py-2 text-sm font-semibold sm:text-base"
+                          : "px-3 py-1.5 text-xs font-medium text-muted-foreground sm:text-sm"
+                      )}
                     >
                       {skill.name}
                     </Badge>

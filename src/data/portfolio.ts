@@ -19,47 +19,43 @@ export interface Experience {
 export interface Skill {
   name: string;
   category: 'frontend' | 'backend' | 'ferramentas' | 'design';
+  featured?: boolean;
 }
 
 export const personalInfo = {
   name: 'Tiago Pereira',
   role: 'Desenvolvedor Full Stack',
   description:
-    'Estagiário de Desenvolvimento Full Stack com foco em criar aplicações modernas e eficientes. Minha trajetória começou no suporte de TI, o que me deu uma visão única sobre infraestrutura e as necessidades reais dos usuários.',
+    'Desenvolvedor Full Stack Júnior com foco em criar aplicações modernas e eficientes. Minha trajetória começou no suporte de TI, o que me deu uma visão única sobre infraestrutura e as necessidades reais dos usuários.',
   bio: [
     'Atualmente focado em aprender e aplicar tecnologias como React, Next.js e TypeScript para construir sistemas que geram valor.',
     'Minha transição do suporte para o desenvolvimento reflete minha paixão por resolver problemas de forma criativa e técnica.',
   ],
-  avatar: '/photo.png',
+  avatar: '/photo.webp',
   social: {
     github: 'https://github.com/oTiagoPereira',
     linkedin: 'https://linkedin.com/in/otiagopereiraa',
     email: 'tiagopereira14200@gmail.com',
   },
-  githubFilter: {
-    include: ['portfolio', 'hotel-regency', 'cinelist-frontend', 'cinelist', 'spotify-replica'],
-  },
+  githubRepos: ['portfolio', 'hotel-regency', 'cinelist-frontend', 'cinelist-backend', 'spotify-replica'],
   resumeUrl: '/curriculo_tiago.pdf',
 };
 
 export const skills: Skill[] = [
-  { name: 'React', category: 'frontend' },
-  { name: 'Next.js', category: 'frontend' },
-  { name: 'TypeScript', category: 'frontend' },
-  { name: 'Tailwind CSS', category: 'frontend' },
-  { name: 'Node.js', category: 'backend' },
-  { name: 'PostgreSQL', category: 'backend' },
-  { name: 'Prisma', category: 'backend' },
+  { name: 'React', category: 'frontend', featured: true },
+  { name: 'Next.js', category: 'frontend', featured: true },
+  { name: 'TypeScript', category: 'frontend', featured: true },
+  { name: 'Tailwind CSS', category: 'frontend', featured: true },
+  { name: 'Node.js', category: 'backend', featured: true },
+  { name: 'PostgreSQL', category: 'backend', featured: true },
+  { name: 'Prisma', category: 'backend', featured: true },
   { name: 'Sequelize', category: 'backend' },
-  { name: 'SQLite', category: 'backend' },
   { name: 'Zod', category: 'backend' },
   { name: 'MySQL', category: 'backend' },
   { name: 'MongoDB', category: 'backend' },
   { name: 'REST APIs', category: 'backend' },
-  { name: 'Docker', category: 'ferramentas' },
-  { name: 'Unit Testing', category: 'ferramentas' },
+  { name: 'Docker', category: 'ferramentas', featured: true },
   { name: 'VPS & Deployment', category: 'ferramentas' },
-  { name: 'i18n', category: 'ferramentas' },
   { name: 'Git', category: 'ferramentas' },
   { name: 'Figma', category: 'design' },
   { name: 'React Query', category: 'frontend' },
@@ -76,12 +72,12 @@ export const projects: Project[] = [
   {
     title: "Portfólio",
     description:
-      "Meu projeto principal atualmente. Construído com Next.js 15, TypeScript e Tailwind CSS, focado em performance e animações fluidas.",
+      "Meu projeto principal atualmente. Construído com Next.js 16, TypeScript e Tailwind CSS, focado em performance e animações fluidas.",
     tags: ["Next.js", "TypeScript", "i18n", "Framer Motion"],
     github: "https://github.com/oTiagoPereira/portfolio",
     live: "https://otiagopereira.dev",
     featured: true,
-    image: '/projects/portfolio.png'
+    image: '/projects/portfolio.webp'
   },
   {
     title: "Hotel Regency",
@@ -91,35 +87,33 @@ export const projects: Project[] = [
     github: "https://github.com/oTiagoPereira/hotel-regency",
     live: "https://regencyheights.vercel.app/",
     featured: true,
-    image: '/projects/regency-hotel.png'
+    image: '/projects/regency-hotel.webp'
   },
   {
     title: "CineList",
     description:
       "Plataforma de filmes com recomendações por IA, autenticação social e gerenciamento de listas personalizadas.",
     tags: ["React", "Node.js", "Tailwind CSS", "Prisma", "SQLite", "TMDB API"],
-    github: "https://github.com/oTiagoPereira/cinelist",
+    github: "https://github.com/oTiagoPereira/cinelist-frontend",
     live: "https://cinelist.otiagopereira.dev",
     featured: true,
-    image: '/projects/cinelist.png'
-  },
-];
-
-export const ongoingProjects: Project[] = [
-  {
-    title: "Sistema de Gerenciamento (Em breve)",
-    description:
-      "Projeto que estou desenvolvendo para consolidar conhecimentos em autenticação, banco de dados e gerenciamento de estado.",
-    tags: ["Next.js", "Prisma", "Zod", "PostgreSQL"],
-
+    image: '/projects/cinelist.webp'
   },
 ];
 
 export const experience: Experience[] = [
   {
+    role: 'Desenvolvedor Full Stack Júnior',
+    company: 'AGSINN Tecnologia',
+    period: 'Outubro 2026 — Presente',
+    description:
+      'Efetivado como desenvolvedor júnior após um ano de estágio na empresa, sigo atuando no desenvolvimento e na manutenção de aplicações web full stack.',
+    technologies: ['React', 'Node.js', 'Postgres', 'Sequelize', 'Prisma', 'Zod', 'Docker'],
+  },
+  {
     role: 'Estagiário de Desenvolvimento Full Stack',
     company: 'AGSINN Tecnologia',
-    period: 'Outubro 2025 — Presente',
+    period: 'Outubro 2025 — Outubro 2026',
     description:
       'Desenvolvimento e manutenção de aplicações web full stack. Atuação direta com APIs REST, modelagem de dados com Sequelize/Prisma e implementação de testes unitários para garantir a qualidade do software.',
     technologies: ['React', 'Node.js', 'Postgres', 'Sequelize', 'Prisma', 'Zod', 'Docker'],

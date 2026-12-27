@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ExternalLink } from "lucide-react";
+import { CaseStudy, type CaseStudyContent } from "@/components/case-study";
 import { GitHubIcon } from "@/components/icons";
 import { SectionWrapper, SectionHeader } from "@/components/section-wrapper";
 import { Badge } from "@/components/ui/badge";
@@ -24,18 +25,15 @@ export function Projects() {
   const [activeTag, setActiveTag] = useState<string | null>(null);
   const { ref, isInView, staggerVariants } = useScrollAnimation();
 
-  const filtered = useMemo(
-    () =>
-      activeTag
-        ? projects.filter((p) => p.tags.includes(activeTag))
-        : projects,
-    [activeTag]
-  );
-
   const items = t.raw('items') as Array<{
     title: string;
     description: string;
+    caseStudy?: CaseStudyContent;
   }>;
+
+  const filtered = projects
+    .map((project, i) => ({ ...project, ...items[i] }))
+    .filter((project) => !activeTag || project.tags.includes(activeTag));
 
   const gridClasses = "grid gap-8 sm:grid-cols-2 lg:grid-cols-3";
   const cardClasses = "group relative flex h-full flex-col overflow-hidden border-border/40 bg-background/50 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/20 hover:shadow-xl hover:shadow-primary/5";
@@ -51,21 +49,15 @@ export function Projects() {
         />
 
         <div className="mb-12 flex flex-wrap items-center justify-center gap-3">
-          <Badge
-            variant={activeTag === null ? "default" : "outline"}
-            className="h-auto cursor-pointer px-5 py-2 text-sm sm:text-base transition-all hover:scale-105 active:scale-95"
-            onClick={() => setActiveTag(null)}
-          >
-            Todos
-          </Badge>
-          {allTags.map((tag) => (
+          {[null, ...allTags].map((tag) => (
             <Badge
-              key={tag}
+              key={tag ?? "all"}
+              render={<button type="button" aria-pressed={activeTag === tag} />}
               variant={activeTag === tag ? "default" : "outline"}
               className="h-auto cursor-pointer px-5 py-2 text-sm sm:text-base transition-all hover:scale-105 active:scale-95"
               onClick={() => setActiveTag(tag)}
             >
-              {tag}
+              {tag ?? t('all')}
             </Badge>
           ))}
         </div>
@@ -94,7 +86,7 @@ export function Projects() {
                 <CardHeader className="pb-4">
                   <div className="flex items-start justify-between gap-3">
                     <h3 className={titleClasses}>
-                      {items[i]?.title || project.title}
+                      {project.title}
                     </h3>
                     {project.featured && (
                       <Badge
@@ -108,8 +100,9 @@ export function Projects() {
                 </CardHeader>
                 <CardContent className="flex-1 pb-6">
                   <p className="text-[0.9375rem] leading-relaxed text-muted-foreground/90">
-                    {items[i]?.description || project.description}
+                    {project.description}
                   </p>
+                  {project.caseStudy && <CaseStudy content={project.caseStudy} />}
                 </CardContent>
                 <CardFooter className="flex flex-col items-start gap-6 border-t border-border/40 bg-muted/5 py-6">
                   <div className="flex flex-wrap gap-2">

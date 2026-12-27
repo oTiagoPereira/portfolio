@@ -21,6 +21,7 @@ export function Navbar() {
 
   return (
     <header
+      data-page-content
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         isScrolled
           ? "border-b border-border bg-background/80 backdrop-blur-xl"
@@ -30,7 +31,7 @@ export function Navbar() {
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <a
           href="#hero"
-          aria-label="Início"
+          aria-label={t('inicio')}
           className="transition-transform hover:scale-105 active:scale-95"
         >
           <svg width="40" height="40" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -63,7 +64,9 @@ export function Navbar() {
           <button
             onClick={() => setIsOpen(!isOpen)}
             className="flex size-9 items-center justify-center rounded-md border border-border"
-            aria-label="Abrir menu"
+            aria-label={t(isOpen ? 'closeMenu' : 'openMenu')}
+            aria-expanded={isOpen}
+            aria-controls="mobile-menu"
           >
             {isOpen ? <X className="size-4" /> : <Menu className="size-4" />}
           </button>
@@ -72,7 +75,9 @@ export function Navbar() {
 
       <AnimatePresence>
         {isOpen && (
-          <motion.div
+          <motion.nav
+            id="mobile-menu"
+            aria-label={t('mobileMenu')}
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
@@ -90,7 +95,7 @@ export function Navbar() {
                 </a>
               ))}
             </div>
-          </motion.div>
+          </motion.nav>
         )}
       </AnimatePresence>
     </header>

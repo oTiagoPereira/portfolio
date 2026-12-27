@@ -8,17 +8,23 @@
     "downloadCV": "Download CV",
     "linkedin": "LinkedIn",
     "contact": "Get in Touch",
-    "description": "Full Stack Development Intern focused on creating modern and efficient applications. My journey started in IT support, which gave me a unique perspective on infrastructure and herreal user needs.",
-    "roles": [
-      "Full Stack Developer"
-    ]
+    "description": "Junior Full Stack Developer focused on creating modern and efficient applications. My journey started in IT support, which gave me a unique perspective on infrastructure and real user needs.",
+    "role": "Full Stack Developer",
+    "pauseLogos": "Pause logo animation",
+    "playLogos": "Resume logo animation"
   },
   "Nav": {
     "inicio": "Home",
     "stack": "Stack",
     "projetos": "Projects",
     "experiencia": "Experience",
-    "contato": "Contact"
+    "contato": "Contact",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "mobileMenu": "Main menu",
+    "lightMode": "Switch to light mode",
+    "darkMode": "Switch to dark mode",
+    "skipToContent": "Skip to content"
   },
   "Experience": {
     "title": "My Trajectory",
@@ -26,16 +32,28 @@
     "description": "My journey in technology, from technical support to full stack development.",
     "items": [
       {
+        "role": "Junior Full Stack Developer",
+        "company": "AGSINN Tecnologia",
+        "period": "October 2026 — Present",
+        "description": "Hired as a junior developer after a one-year internship at the company, I continue to build and maintain full stack web applications."
+      },
+      {
         "role": "Full Stack Development Intern",
         "company": "AGSINN Tecnologia",
-        "period": "October 2025 — Present",
+        "period": "October 2025 — October 2026",
         "description": "Development and maintenance of full stack web applications. Direct work with REST APIs, data modeling with Sequelize/Prisma, and implementation of unit tests to ensure software quality."
       },
       {
         "role": "IT Support Intern",
         "company": "Toyolex Toyota (Parvi Group)",
         "period": "April 2025 — October 2025",
-        "description": "Responsible for first and second-level technical support, hardware and software troubleshooting, and assisting in the maintenance of the dealership's network infrastructure."
+        "description": "Responsible for first and second-level technical support, hardware and software troubleshooting, and assisting in the maintenance of the dealership's network infrastructure.",
+        "technologies": [
+          "Hardware",
+          "Windows Server",
+          "Networking",
+          "Customer Support"
+        ]
       }
     ]
   },
@@ -50,7 +68,7 @@
     "items": [
       {
         "title": "My Portfolio",
-        "description": "My main project currently. Built with Next.js 15, TypeScript, and Tailwind CSS, focused on high performance and fluid animations."
+        "description": "My main project currently. Built with Next.js 16, TypeScript, and Tailwind CSS, focused on high performance and fluid animations."
       },
       {
         "title": "Hotel Regency",
@@ -58,17 +76,21 @@
       },
       {
         "title": "CineList",
-        "description": "Movie exploration platform with AI-powered recommendations. Features complete authentication (Email and Google), favorites management, and custom lists. Integrated with TMDB API for technical details, trailers, and streaming info. Node.js backend with Prisma."
+        "description": "Movie exploration platform with AI-powered recommendations. Features complete authentication (Email and Google), favorites management, and custom lists. Integrated with TMDB API for technical details, trailers, and streaming info. Node.js backend with Prisma.",
+        "caseStudy": {
+          "problem": "Picking a movie is hard, and harder for two. CineList recommends movies based on genres, actors and directors, for one person or for a couple with different tastes.",
+          "decision": "The AI (Gemini) only suggests titles. Each one is looked up in the TMDB API, and only what exists there is shown, with synopsis, rating and where to watch. A title made up by the AI never reaches the screen.",
+          "challenge": "Keeping sessions working across browsers, with both email and Google login. The first version used cookies and, after compatibility fixes, I moved to JWT in the Authorization header.",
+          "result": "A complete application, with a React frontend and a separate Express API, both in Docker, personal lists, password recovery by email and an API documented with OpenAPI."
+        }
       }
     ],
-    "ongoing": {
-      "title": "Coming Soon",
-      "items": [
-        {
-          "title": "Management System",
-          "description": "Platform focused on authentication, state management, and advanced database integration."
-        }
-      ]
+    "caseStudy": {
+      "title": "How it was built",
+      "problem": "Problem",
+      "decision": "Technical decision",
+      "challenge": "Challenge",
+      "result": "Result"
     }
   },
   "Stack": {
@@ -122,11 +144,16 @@
         "name": "Name must be at least 2 characters",
         "email": "Invalid email",
         "message": "Message must be at least 10 characters"
-      }
-    }
+      },
+      "captcha": "Please confirm you are not a robot and try again.",
+      "rateLimited": "Too many messages in a short time. Wait a few minutes or email me directly.",
+      "captchaUnavailable": "The captcha did not load. Turn off your ad blocker or email me directly."
+    },
+    "info": "Contact Information"
   },
   "Footer": {
-    "backToTop": "Back to top"
+    "backToTop": "Back to top",
+    "role": "Full Stack Developer"
   },
   "TerminalLoader": {
     "welcome": "Welcome to my portfolio",
@@ -136,6 +163,16 @@
       "Mounting virtual filesystems... [OK]",
       "Starting Fullstack Dev services... [OK]",
       "System ready."
-    ]
+    ],
+    "loading": "Loading",
+    "skip": "Skip"
+  },
+  "GitHub": {
+    "title": "Open source",
+    "description": "Some of my repositories on GitHub.",
+    "repositories": "Repositories",
+    "followers": "Followers",
+    "noDescription": "No description",
+    "viewAll": "View all on GitHub"
   }
 }

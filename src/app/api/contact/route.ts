@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { z } from "zod";
+import { contactSchema, escapeHtml, isCaptchaValid, registerRequest } from "@/lib/contact";
+
+const MAX_BODY_BYTES = 16_384;
 
 function getResend() {
   const key = process.env.RESEND_API_KEY;
@@ -8,26 +11,49 @@ function getResend() {
   return new Resend(key);
 }
 
-const contactSchema = z.object({
-  name: z.string().min(2).max(100),
-  email: z.string().email(),
-  message: z.string().min(10).max(1000),
-});
+function getClientIp(request: Request) {
+  return request.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
+}
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
-    const parsed = contactSchema.safeParse(body);
+    if (Number(request.headers.get("content-length")) > MAX_BODY_BYTES) {
+      return NextResponse.json({ error: "Dados inválidos" }, { status: 413 });
+    }
+
+    const parsed = contactSchema.safeParse(await request.json().catch(() => null));
 
     if (!parsed.success) {
-      console.error("Contact validation failed:", parsed.error.flatten(), "body:", body);
       return NextResponse.json(
-        { error: "Dados inválidos", details: parsed.error.flatten() },
+        { error: "Dados inválidos", fields: Object.keys(z.flattenError(parsed.error).fieldErrors) },
         { status: 400 }
       );
     }
 
-    const { name, email, message } = parsed.data;
+    const { name, email, message, website, captchaToken } = parsed.data;
+
+    // Campo invisível: só robôs preenchem. Responde sucesso para não revelar o bloqueio.
+    if (website) return NextResponse.json({ success: true });
+
+    const ip = getClientIp(request);
+    const { allowed, retryAfterSeconds } = registerRequest(ip);
+
+    if (!allowed) {
+      return NextResponse.json(
+        { error: "Muitos envios. Tente novamente mais tarde." },
+        { status: 429, headers: { "Retry-After": String(retryAfterSeconds) } }
+      );
+    }
+
+    const captchaSecret = process.env.TURNSTILE_SECRET_KEY;
+    if (!captchaSecret && process.env.VERCEL_ENV === "production") {
+      console.error("TURNSTILE_SECRET_KEY is missing in production");
+      return NextResponse.json({ error: "Configuração de captcha incompleta" }, { status: 500 });
+    }
+    if (captchaSecret && !(await isCaptchaValid(captchaSecret, captchaToken, ip))) {
+      return NextResponse.json({ error: "Captcha inválido" }, { status: 403 });
+    }
+
     const resend = getResend();
     const contactEmail = process.env.CONTACT_EMAIL;
 
@@ -48,12 +74,12 @@ export async function POST(request: Request) {
           <h2 style="color: #333333; border-bottom: 2px solid #ff5600; padding-bottom: 10px;">Nova mensagem do Portfólio</h2>
 
           <div style="margin-top: 20px;">
-            <p style="margin: 5px 0;"><strong>Nome:</strong> ${name}</p>
-            <p style="margin: 5px 0;"><strong>E-mail:</strong> <a href="mailto:${email}" style="color: #ff5600; text-decoration: none;">${email}</a></p>
+            <p style="margin: 5px 0;"><strong>Nome:</strong> ${escapeHtml(name)}</p>
+            <p style="margin: 5px 0;"><strong>E-mail:</strong> <a href="mailto:${escapeHtml(email)}" style="color: #ff5600; text-decoration: none;">${escapeHtml(email)}</a></p>
           </div>
 
           <div style="margin-top: 25px; background-color: #ffffff; padding: 15px; border-radius: 6px; border-left: 4px solid #ff5600;">
-            <p style="margin: 0; white-space: pre-wrap; color: #555555; line-height: 1.6;">${message}</p>
+            <p style="margin: 0; white-space: pre-wrap; color: #555555; line-height: 1.6;">${escapeHtml(message)}</p>
           </div>
 
           <div style="margin-top: 30px; font-size: 12px; color: #888888; text-align: center;">
