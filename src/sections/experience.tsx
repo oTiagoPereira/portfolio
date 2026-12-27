@@ -15,7 +15,7 @@ export function Experience() {
   const timelineLineClasses = "absolute left-5 top-0 h-full w-px bg-gradient-to-b from-primary/50 via-border to-border/10";
   const itemClasses = "relative pl-14";
   const dotClasses = "absolute left-5 top-0 size-[0.9375rem] -translate-x-1/2 rounded-full border-2 border-primary bg-background shadow-[0_0_10px_rgba(255,86,0,0.2)]";
-  const periodClasses = "text-xs font-bold uppercase tracking-widest text-primary/80";
+  const periodClasses = "text-xs font-bold uppercase tracking-widest text-primary";
   const roleClasses = "text-xl font-bold tracking-tight text-foreground";
 
   const items = t.raw('items') as Array<{
