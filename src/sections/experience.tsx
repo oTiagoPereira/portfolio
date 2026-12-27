@@ -15,7 +15,7 @@ export function Experience() {
   const timelineLineClasses = "absolute left-5 top-0 h-full w-px bg-gradient-to-b from-primary/50 via-border to-border/10";
   const itemClasses = "relative pl-14";
   const dotClasses = "absolute left-5 top-0 size-[0.9375rem] -translate-x-1/2 rounded-full border-2 border-primary bg-background shadow-[0_0_10px_rgba(255,86,0,0.2)]";
-  const periodClasses = "text-xs font-bold uppercase tracking-widest text-primary/80";
+  const periodClasses = "text-xs font-bold uppercase tracking-widest text-primary";
   const roleClasses = "text-xl font-bold tracking-tight text-foreground";
 
   const items = t.raw('items') as Array<{
@@ -23,6 +23,7 @@ export function Experience() {
     company: string;
     period: string;
     description: string;
+    highlights?: string[];
     technologies?: string[];
   }>;
 
@@ -65,6 +66,13 @@ export function Experience() {
                   <p className="text-[0.9375rem] leading-relaxed text-muted-foreground/80">
                     {items[i]?.description || exp.description}
                   </p>
+                  {items[i]?.highlights && (
+                    <ul className="list-disc space-y-1.5 pl-5 text-[0.9375rem] leading-relaxed text-muted-foreground marker:text-primary">
+                      {items[i].highlights.map((highlight) => (
+                        <li key={highlight}>{highlight}</li>
+                      ))}
+                    </ul>
+                  )}
                   <div className="flex flex-wrap gap-2 pt-2">
                     {(items[i]?.technologies ?? exp.technologies).map((tech) => (
                       <Badge

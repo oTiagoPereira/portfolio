@@ -107,7 +107,7 @@ export const experience: Experience[] = [
     company: 'AGSINN Tecnologia',
     period: 'Outubro 2026 — Presente',
     description:
-      'Efetivado como desenvolvedor júnior após um ano de estágio na empresa, sigo atuando no desenvolvimento e na manutenção de aplicações web full stack.',
+      'Desenvolvo uma plataforma multiempresa de entrega de benefícios, controle de acesso, documentos e emergências, com React, Node.js e Python.',
     technologies: ['React', 'Node.js', 'Postgres', 'Sequelize', 'Prisma', 'Zod', 'Docker'],
   },
   {
@@ -115,7 +115,7 @@ export const experience: Experience[] = [
     company: 'AGSINN Tecnologia',
     period: 'Outubro 2025 — Outubro 2026',
     description:
-      'Desenvolvimento e manutenção de aplicações web full stack. Atuação direta com APIs REST, modelagem de dados com Sequelize/Prisma e implementação de testes unitários para garantir a qualidade do software.',
+      'Atuei no desenvolvimento de aplicações web full stack, com APIs REST, modelagem de dados e testes automatizados.',
     technologies: ['React', 'Node.js', 'Postgres', 'Sequelize', 'Prisma', 'Zod', 'Docker'],
   },
   {

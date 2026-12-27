@@ -11,9 +11,9 @@ import { useTranslations } from "next-intl";
 type Phase = "logo" | "welcome" | "exit" | "done";
 
 const NEXT_PHASE: Record<Exclude<Phase, "done">, { phase: Phase; delay: number }> = {
-  logo: { phase: "welcome", delay: 2000 },
-  welcome: { phase: "exit", delay: 2500 },
-  exit: { phase: "done", delay: 800 },
+  logo: { phase: "welcome", delay: 300 },
+  welcome: { phase: "exit", delay: 700 },
+  exit: { phase: "done", delay: 500 },
 };
 
 export function TerminalLoader() {
@@ -70,7 +70,7 @@ export function TerminalLoader() {
         zIndex: 99999,
         backgroundColor: 'var(--background)'
       }}
-      className={`flex flex-col items-center justify-center p-4 overflow-hidden transition-all duration-[800ms] ease-[cubic-bezier(0.76,0,0.24,1)] ${
+      className={`flex flex-col items-center justify-center p-4 overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] ${
         isExiting ? "-translate-y-full pointer-events-none" : "translate-y-0"
       }`}
     >
@@ -97,8 +97,8 @@ export function TerminalLoader() {
                 initial={{ y: 40, opacity: 0, scale: 0.5 }}
                 animate={{ y: 0, opacity: 1, scale: 1 }}
                 transition={{
-                  duration: 0.8,
-                  delay: 0.2,
+                  duration: 0.4,
+                  delay: 0,
                   type: "spring",
                   stiffness: 100
                 }}
@@ -112,8 +112,8 @@ export function TerminalLoader() {
                 initial={{ y: 40, opacity: 0, scale: 0.5 }}
                 animate={{ y: 0, opacity: 1, scale: 1 }}
                 transition={{
-                  duration: 0.8,
-                  delay: 0.4,
+                  duration: 0.4,
+                  delay: 0.08,
                   type: "spring",
                   stiffness: 100
                 }}
@@ -127,8 +127,8 @@ export function TerminalLoader() {
                 initial={{ y: 40, opacity: 0, scale: 0.5 }}
                 animate={{ y: 0, opacity: 1, scale: 1 }}
                 transition={{
-                  duration: 0.8,
-                  delay: 0.6,
+                  duration: 0.4,
+                  delay: 0.16,
                   type: "spring",
                   stiffness: 100
                 }}
@@ -145,7 +145,7 @@ export function TerminalLoader() {
                 <motion.p
                   initial={{ y: "100%" }}
                   animate={phase !== "logo" ? { y: 0 } : { y: "100%" }}
-                  transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                   className="text-4xl md:text-6xl font-bold tracking-tighter"
                 >
                   {t("dev").split(" ").map((word, i) => (
@@ -159,7 +159,7 @@ export function TerminalLoader() {
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={phase !== "logo" ? { opacity: 1 } : { opacity: 0 }}
-                transition={{ duration: 1, delay: 0.5 }}
+                transition={{ duration: 0.3, delay: 0.1 }}
                 className="mt-4 flex flex-col items-center gap-6"
               >
                 <p className="text-xl md:text-2xl text-muted-foreground font-medium">
@@ -172,7 +172,7 @@ export function TerminalLoader() {
                     initial={{ x: "-100%" }}
                     animate={phase !== "logo" ? { x: "100%" } : { x: "-100%" }}
                     transition={{
-                      duration: 2,
+                      duration: 0.7,
                       repeat: Infinity,
                       ease: "easeInOut"
                     }}

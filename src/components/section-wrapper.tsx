@@ -69,7 +69,7 @@ export function SectionHeader({
   return (
     <div className="mx-auto mb-20 max-w-3xl text-center md:mb-24">
       {label && (
-        <span className="mb-4 inline-block text-sm font-semibold uppercase tracking-[0.2em] text-primary/90">
+        <span className="mb-4 inline-block text-sm font-semibold uppercase tracking-[0.2em] text-primary">
           {label}
         </span>
       )}
