@@ -10,7 +10,7 @@ export function Footer() {
   const iconLinkClasses = "flex size-11 items-center justify-center rounded-md border border-border/40 bg-background/50 text-muted-foreground transition-all hover:border-primary/40 hover:text-primary hover:shadow-md hover:shadow-primary/5";
 
   return (
-    <footer className="relative border-t border-border/40 bg-background/50 py-16 backdrop-blur-sm">
+    <footer data-page-content className="relative border-t border-border/40 bg-background/50 py-16 backdrop-blur-sm">
       <a
         href="#hero"
         className="absolute -top-5 left-1/2 -translate-x-1/2 flex size-10 items-center justify-center rounded-md border border-border/40 bg-background text-muted-foreground shadow-sm transition-all hover:-translate-y-1 hover:text-primary hover:border-primary/30"
@@ -25,7 +25,7 @@ export function Footer() {
             <span className="text-primary">.</span>
           </span>
           <p className="text-sm font-medium text-muted-foreground/80">
-            {personalInfo.role} &copy; {year}
+            {t('role')} &copy; {year}
           </p>
         </div>
 

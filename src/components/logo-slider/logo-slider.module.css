@@ -45,3 +45,13 @@
     transform: translateX(0);
   }
 }
+
+.paused {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sliderTrack {
+    animation: none;
+  }
+}

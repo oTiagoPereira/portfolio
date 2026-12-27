@@ -8,17 +8,23 @@
     "downloadCV": "Baixar CV",
     "linkedin": "LinkedIn",
     "contact": "Entrar em Contato",
-    "description": "Estagiário de Desenvolvimento Full Stack com foco em criar aplicações modernas e eficientes. Minha trajetória começou no suporte de TI, o que me deu uma visão única sobre infraestrutura e as necessidades reais dos usuários.",
-    "roles": [
-      "Desenvolvedor Full Stack"
-    ]
+    "description": "Desenvolvedor Full Stack Júnior com foco em criar aplicações modernas e eficientes. Minha trajetória começou no suporte de TI, o que me deu uma visão única sobre infraestrutura e as necessidades reais dos usuários.",
+    "role": "Desenvolvedor Full Stack",
+    "pauseLogos": "Pausar animação dos logos",
+    "playLogos": "Retomar animação dos logos"
   },
   "Nav": {
     "inicio": "Início",
     "stack": "Stack",
     "projetos": "Projetos",
     "experiencia": "Experiência",
-    "contato": "Contato"
+    "contato": "Contato",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu",
+    "mobileMenu": "Menu principal",
+    "lightMode": "Ativar modo claro",
+    "darkMode": "Ativar modo escuro",
+    "skipToContent": "Pular para o conteúdo"
   },
   "Experience": {
     "title": "Minha Trajetória",
@@ -26,16 +32,28 @@
     "description": "Minha jornada na tecnologia, desde o suporte técnico até o desenvolvimento full stack.",
     "items": [
       {
+        "role": "Desenvolvedor Full Stack Júnior",
+        "company": "AGSINN Tecnologia",
+        "period": "Outubro 2026 — Presente",
+        "description": "Efetivado como desenvolvedor júnior após um ano de estágio na empresa, sigo atuando no desenvolvimento e na manutenção de aplicações web full stack."
+      },
+      {
         "role": "Estagiário de Desenvolvimento Full Stack",
         "company": "AGSINN Tecnologia",
-        "period": "Outubro 2025 — Presente",
+        "period": "Outubro 2025 — Outubro 2026",
         "description": "Desenvolvimento e manutenção de aplicações web full stack. Atuação direta com APIs REST, modelagem de dados com Sequelize/Prisma e implementação de testes unitários para garantir a qualidade do software."
       },
       {
         "role": "Estagiário de Suporte de TI",
         "company": "Toyolex Toyota (Grupo Parvi)",
         "period": "Abril 2025 — Outubro 2025",
-        "description": "Responsável pelo suporte técnico de primeiro e segundo nível, troubleshooting de hardware e software, e auxílio na manutenção da infraestrutura de rede da concessionária."
+        "description": "Responsável pelo suporte técnico de primeiro e segundo nível, troubleshooting de hardware e software, e auxílio na manutenção da infraestrutura de rede da concessionária.",
+        "technologies": [
+          "Hardware",
+          "Windows Server",
+          "Redes",
+          "Atendimento ao Cliente"
+        ]
       }
     ]
   },
@@ -50,7 +68,7 @@
     "items": [
       {
         "title": "Meu Portfólio",
-        "description": "Meu projeto principal atualmente. Construído com Next.js 15, TypeScript e Tailwind CSS, focado em alta performance e animações fluidas."
+        "description": "Meu projeto principal atualmente. Construído com Next.js 16, TypeScript e Tailwind CSS, focado em alta performance e animações fluidas."
       },
       {
         "title": "Hotel Regency",
@@ -58,17 +76,21 @@
       },
       {
         "title": "CineList",
-        "description": "Plataforma para exploração de filmes com recomendações por IA. Possui autenticação completa (Email e Google), gerenciamento de favoritos e listas personalizadas. Integrado à API TMDB para detalhes técnicos, trailers e onde assistir. Backend em Node.js e banco via Prisma."
+        "description": "Plataforma para exploração de filmes com recomendações por IA. Possui autenticação completa (Email e Google), gerenciamento de favoritos e listas personalizadas. Integrado à API TMDB para detalhes técnicos, trailers e onde assistir. Backend em Node.js e banco via Prisma.",
+        "caseStudy": {
+          "problem": "Escolher um filme já é difícil, e fica pior a dois. O CineList recomenda filmes a partir de gêneros, atores e diretores, para uma pessoa ou para um casal com gostos diferentes.",
+          "decision": "A IA (Gemini) só sugere títulos. Cada um é buscado na API da TMDB, e só aparece o que existe lá, já com sinopse, nota e onde assistir. Assim, um título inventado pela IA não chega à tela.",
+          "challenge": "Manter a sessão funcionando entre navegadores, com login por e-mail e pelo Google. A versão inicial usava cookies e, depois de ajustes de compatibilidade, migrei para JWT no cabeçalho Authorization.",
+          "result": "Aplicação completa, com frontend em React e API em Express separados, os dois em Docker, listas pessoais, recuperação de senha por e-mail e API documentada com OpenAPI."
+        }
       }
     ],
-    "ongoing": {
-      "title": "Em Breve",
-      "items": [
-        {
-          "title": "Sistema de Gerenciamento",
-          "description": "Plataforma focada em autenticação, gerenciamento de estado e banco de dados avançado."
-        }
-      ]
+    "caseStudy": {
+      "title": "Como foi feito",
+      "problem": "Problema",
+      "decision": "Decisão técnica",
+      "challenge": "Desafio",
+      "result": "Resultado"
     }
   },
   "Stack": {
@@ -122,11 +144,16 @@
         "name": "Nome deve ter ao menos 2 caracteres",
         "email": "Email inválido",
         "message": "Mensagem deve ter ao menos 10 caracteres"
-      }
-    }
+      },
+      "captcha": "Confirme que você não é um robô e tente novamente.",
+      "rateLimited": "Muitos envios em pouco tempo. Aguarde alguns minutos ou me escreva por email.",
+      "captchaUnavailable": "O captcha não carregou. Desative o bloqueador de anúncios ou me escreva direto por email."
+    },
+    "info": "Informações de Contato"
   },
   "Footer": {
-    "backToTop": "Voltar ao topo"
+    "backToTop": "Voltar ao topo",
+    "role": "Desenvolvedor Full Stack"
   },
   "TerminalLoader": {
     "welcome": "Bem vindo ao meu portfolio",
@@ -136,6 +163,16 @@
       "Mounting virtual filesystems... [OK]",
       "Starting Dev Fullstack services... [OK]",
       "System ready."
-    ]
+    ],
+    "loading": "Carregando",
+    "skip": "Pular"
+  },
+  "GitHub": {
+    "title": "Código aberto",
+    "description": "Alguns dos meus repositórios no GitHub.",
+    "repositories": "Repositórios",
+    "followers": "Seguidores",
+    "noDescription": "Sem descrição",
+    "viewAll": "Ver todos no GitHub"
   }
 }

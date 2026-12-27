@@ -23,6 +23,7 @@ export function Experience() {
     company: string;
     period: string;
     description: string;
+    technologies?: string[];
   }>;
 
   return (
@@ -65,7 +66,7 @@ export function Experience() {
                     {items[i]?.description || exp.description}
                   </p>
                   <div className="flex flex-wrap gap-2 pt-2">
-                    {exp.technologies.map((tech) => (
+                    {(items[i]?.technologies ?? exp.technologies).map((tech) => (
                       <Badge
                         key={tech}
                         variant="secondary"

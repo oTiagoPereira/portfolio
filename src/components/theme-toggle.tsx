@@ -4,9 +4,12 @@ import { useTheme } from "next-themes";
 import { motion } from "framer-motion";
 import { Sun, Moon } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 
 export function ThemeToggle() {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
+  const t = useTranslations("Nav");
+  const isDark = resolvedTheme === "dark";
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -20,18 +23,18 @@ export function ThemeToggle() {
 
   return (
     <button
-      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+      onClick={() => setTheme(isDark ? "light" : "dark")}
       className="relative flex size-9 items-center justify-center rounded-md cursor-pointer bg-background transition-colors hover:bg-muted"
-      aria-label={theme === "dark" ? "Ativar modo claro" : "Ativar modo escuro"}
+      aria-label={t(isDark ? "lightMode" : "darkMode")}
     >
       <motion.div
-        key={theme}
+        key={resolvedTheme}
         initial={{ rotate: -90, opacity: 0, scale: 0.5 }}
         animate={{ rotate: 0, opacity: 1, scale: 1 }}
         exit={{ rotate: 90, opacity: 0, scale: 0.5 }}
         transition={{ duration: 0.3, ease: "easeInOut" }}
       >
-        {theme === "dark" ? (
+        {isDark ? (
           <Sun className="size-4 text-muted-foreground" />
         ) : (
           <Moon className="size-4 text-muted-foreground" />
