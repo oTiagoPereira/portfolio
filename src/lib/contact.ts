@@ -21,6 +21,21 @@ export function escapeHtml(value: string) {
   return value.replace(/[&<>"']/g, (char) => HTML_ENTITIES[char]);
 }
 
+const OWN_DOMAIN = "otiagopereira.dev";
+
+// O Gmail ignora pontos e tudo após "+", então variações chegam à mesma caixa.
+function normalizeEmail(email: string) {
+  const [local, domain] = email.trim().toLowerCase().split("@");
+  if (domain !== "gmail.com" && domain !== "googlemail.com") return `${local}@${domain}`;
+  return `${local.split("+")[0].replaceAll(".", "")}@gmail.com`;
+}
+
+export function isOwnerEmail(email: string, ownerInbox: string) {
+  const normalized = normalizeEmail(email);
+  const domain = normalized.split("@")[1];
+  return domain === OWN_DOMAIN || domain.endsWith(`.${OWN_DOMAIN}`) || normalized === normalizeEmail(ownerInbox);
+}
+
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_REQUESTS = 5;
 const requestsByIp = new Map<string, { count: number; resetAt: number }>();

@@ -35,7 +35,7 @@ export const personalInfo = {
   social: {
     github: 'https://github.com/oTiagoPereira',
     linkedin: 'https://linkedin.com/in/otiagopereiraa',
-    email: 'tiagopereira14200@gmail.com',
+    email: 'contact@otiagopereira.dev',
   },
   githubRepos: ['portfolio', 'hotel-regency', 'cinelist-frontend', 'cinelist-backend', 'spotify-replica'],
   resumeUrl: '/curriculo_tiago.pdf',
