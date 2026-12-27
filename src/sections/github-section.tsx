@@ -27,6 +27,18 @@ async function fetchGitHub<T>(path: string): Promise<T | null> {
   }
 }
 
+const toPublicUser = ({ public_repos, followers }: GitHubUser): GitHubUser => ({ public_repos, followers });
+
+const toPublicRepo = ({ id, name, description, html_url, language, topics, homepage }: GitHubRepo): GitHubRepo => ({
+  id,
+  name,
+  description,
+  html_url,
+  language,
+  topics,
+  homepage,
+});
+
 export async function GitHubSection() {
   const [user, ...results] = await Promise.all([
     fetchGitHub<GitHubUser>(`users/${owner}`),
@@ -34,9 +46,9 @@ export async function GitHubSection() {
       fetchGitHub<GitHubRepo>(`repos/${owner}/${name}`),
     ),
   ]);
-  const repos = results.filter((repo) => repo !== null);
+  const repos = results.filter((repo) => repo !== null).map(toPublicRepo);
 
   if (repos.length === 0) return null;
 
-  return <GitHubContent repos={repos} user={user} />;
+  return <GitHubContent repos={repos} user={user && toPublicUser(user)} />;
 }
