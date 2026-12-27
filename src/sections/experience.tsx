@@ -23,6 +23,7 @@ export function Experience() {
     company: string;
     period: string;
     description: string;
+    highlights?: string[];
     technologies?: string[];
   }>;
 
@@ -65,6 +66,13 @@ export function Experience() {
                   <p className="text-[0.9375rem] leading-relaxed text-muted-foreground/80">
                     {items[i]?.description || exp.description}
                   </p>
+                  {items[i]?.highlights && (
+                    <ul className="list-disc space-y-1.5 pl-5 text-[0.9375rem] leading-relaxed text-muted-foreground marker:text-primary">
+                      {items[i].highlights.map((highlight) => (
+                        <li key={highlight}>{highlight}</li>
+                      ))}
+                    </ul>
+                  )}
                   <div className="flex flex-wrap gap-2 pt-2">
                     {(items[i]?.technologies ?? exp.technologies).map((tech) => (
                       <Badge

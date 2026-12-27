@@ -35,13 +35,23 @@
         "role": "Junior Full Stack Developer",
         "company": "AGSINN Tecnologia",
         "period": "October 2026 — Present",
-        "description": "Hired as a junior developer after a one-year internship at the company, I continue to build and maintain full stack web applications."
+        "description": "I develop a multi-tenant platform for benefit delivery, access control, documents and emergencies, using React, Node.js and Python.",
+        "highlights": [
+          "Rebuilt spreadsheet imports with batched writes, supporting up to 10,000 rows per file.",
+          "Built offline sync that stores operations on the device and resends them without duplicating records.",
+          "Built the telemetry service that groups errors and metrics from applications integrated with the licensing platform."
+        ]
       },
       {
         "role": "Full Stack Development Intern",
         "company": "AGSINN Tecnologia",
         "period": "October 2025 — October 2026",
-        "description": "Development and maintenance of full stack web applications. Direct work with REST APIs, data modeling with Sequelize/Prisma, and implementation of unit tests to ensure software quality."
+        "description": "Worked on full stack web applications, with REST APIs, data modeling and automated tests.",
+        "highlights": [
+          "Improved the login, licensing and permissions platform used by the company's systems.",
+          "Improved the SDK that connects those systems to the platform, including offline login.",
+          "Started the Kotlin Android app that turns a phone into an NFC badge reader."
+        ]
       },
       {
         "role": "IT Support Intern",
