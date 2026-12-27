@@ -65,6 +65,13 @@ Um portfólio de alta performance, minimalista e focado em experiência do usuá
    - O limite é folgado porque a regra conta também as tentativas com erro; o código bloqueia após 5 envios válidos.
    - Salve e clique em **Review Changes → Publish**.
 
+###  Email do domínio
+
+- `contact@otiagopereira.dev` é o endereço público e precisa do **Email Routing** da Cloudflare ativo, encaminhando para a caixa pessoal.
+- `CONTACT_EMAIL` é a caixa pessoal: recebe as mensagens do formulário e não aparece no site.
+- O formulário recusa como remetente qualquer endereço `@otiagopereira.dev` e o próprio `CONTACT_EMAIL`.
+- No DNS, mantenha o SPF criado pelo Email Routing (só pode haver um) e o DMARC `v=DMARC1; p=reject;` em `_dmarc`. Antes de enviar emails pelo domínio, configure SPF e DKIM do provedor.
+
 ##  Estrutura do Projeto
 
 - `/src/app/[locale]`: Rotas e layouts internacionalizados.

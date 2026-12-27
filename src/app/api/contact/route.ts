@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { z } from "zod";
-import { contactSchema, escapeHtml, isCaptchaValid, registerRequest } from "@/lib/contact";
+import { contactSchema, escapeHtml, isCaptchaValid, isOwnerEmail, registerRequest } from "@/lib/contact";
 
 const MAX_BODY_BYTES = 16_384;
 
@@ -63,6 +63,11 @@ export async function POST(request: Request) {
         { error: "Configuração de e-mail incompleta" },
         { status: 500 }
       );
+    }
+
+    // Só depois do captcha, para não servir de teste automático de qual é o email pessoal.
+    if (isOwnerEmail(email, contactEmail)) {
+      return NextResponse.json({ error: "Dados inválidos", fields: ["email"] }, { status: 400 });
     }
 
     const { error } = await resend.emails.send({

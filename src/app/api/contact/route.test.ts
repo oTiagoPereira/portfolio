@@ -59,6 +59,14 @@ test("captcha ausente ou recusado bloqueia o envio", async () => {
   assert.equal(sentEmails.length, 0);
 });
 
+test("emails do dono do site são recusados como remetente", async () => {
+  for (const email of ["contact@otiagopereira.dev", "dono@example.com"]) {
+    const response = await send({ ...valid, email, captchaToken: "token" });
+    assert.deepEqual([response.status, (await response.json()).fields], [400, ["email"]]);
+  }
+  assert.equal(sentEmails.length, 0);
+});
+
 test("produção sem chave do captcha recusa em vez de liberar", async () => {
   delete process.env.TURNSTILE_SECRET_KEY;
   process.env.VERCEL_ENV = "production";

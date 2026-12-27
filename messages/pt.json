@@ -152,7 +152,7 @@
       "error": "Erro ao enviar mensagem. Tente novamente.",
       "validation": {
         "name": "Nome deve ter ao menos 2 caracteres",
-        "email": "Email inválido",
+        "email": "Informe um email válido e que seja seu",
         "message": "Mensagem deve ter ao menos 10 caracteres"
       },
       "captcha": "Confirme que você não é um robô e tente novamente.",

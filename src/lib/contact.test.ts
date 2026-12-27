@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { contactSchema, escapeHtml, isCaptchaValid, registerRequest } from "./contact.ts";
+import { contactSchema, escapeHtml, isCaptchaValid, isOwnerEmail, registerRequest } from "./contact.ts";
 
 const valid = { name: "Ana", email: "ana@example.com", message: "Uma mensagem válida" };
 
@@ -14,6 +14,16 @@ test("schema aceita contato válido e recusa limites excedidos", () => {
 
 test("escapeHtml neutraliza marcação", () => {
   assert.equal(escapeHtml(`<a href="x">'&'</a>`), "&lt;a href=&quot;x&quot;&gt;&#39;&amp;&#39;&lt;/a&gt;");
+});
+
+test("isOwnerEmail reconhece o domínio próprio e variações do email pessoal", () => {
+  const owner = "dono.teste@gmail.com";
+  for (const email of ["x@otiagopereira.dev", "X@OTiagoPereira.dev", "x@mail.otiagopereira.dev", "DonoTeste@gmail.com", "d.onoteste+a@googlemail.com"]) {
+    assert.equal(isOwnerEmail(email, owner), true, email);
+  }
+  for (const email of ["ana@example.com", "x@otiagopereira.dev.com", "x@naotiagopereira.dev", "donoteste@example.com"]) {
+    assert.equal(isOwnerEmail(email, owner), false, email);
+  }
 });
 
 test("limite bloqueia o sexto envio, isola IPs e libera após a janela", () => {
