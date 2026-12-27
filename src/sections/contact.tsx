@@ -1,44 +1,104 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { motion } from "framer-motion";
 import { Send, Mail, Loader2 } from "lucide-react";
+import { FormField, fieldErrorId, fieldHintId } from "@/components/form-field";
 import { GitHubIcon, LinkedInIcon } from "@/components/icons";
 import { SectionWrapper, SectionHeader } from "@/components/section-wrapper";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Turnstile } from "@/components/turnstile";
 import { personalInfo } from "@/data/portfolio";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
+import { CONTACT_LIMITS } from "@/lib/contact-limits";
 import { cn } from "@/lib/utils";
 import { useTranslations } from 'next-intl';
 
 import { toast } from "sonner";
 
+const FIELDS = ["name", "email", "message"] as const;
+type Field = (typeof FIELDS)[number];
+
+const EMPTY_FORM = { name: "", email: "", message: "", website: "" };
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+const ERROR_KEYS: Record<number, string> = {
+  403: "form.captcha",
+  429: "form.rateLimited",
+};
+
 export function Contact() {
   const t = useTranslations('Contact');
   const { ref, isInView, variants } = useScrollAnimation();
   const [isPending, setIsPending] = useState(false);
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [form, setForm] = useState(EMPTY_FORM);
+  const [invalidFields, setInvalidFields] = useState<Field[]>([]);
+  const [isCaptchaUnavailable, setIsCaptchaUnavailable] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState("");
+  const [captchaAttempt, setCaptchaAttempt] = useState(0);
 
   const containerClasses = "mx-auto grid max-w-5xl gap-16 md:grid-cols-2";
   const contactItemClasses = "group flex items-center gap-4 text-[0.9375rem] text-muted-foreground transition-all hover:text-foreground";
   const iconBoxClasses = "flex size-11 items-center justify-center rounded-md border border-border/40 bg-primary/5 text-primary transition-all group-hover:border-primary/30 group-hover:bg-primary/10 group-hover:shadow-[0_0_15px_rgba(255,86,0,0.1)]";
-  const inputClasses = "h-12 border-border/40 bg-background/50 focus:border-primary/30 focus:ring-primary/10 transition-all";
+  const inputClasses = "h-12 border-muted-foreground/60 bg-background/50 transition-all";
+
+  const handleCaptchaError = useCallback(() => {
+    setCaptchaToken("");
+    setIsCaptchaUnavailable(true);
+  }, []);
+
+  function getInvalidFields() {
+    return FIELDS.filter((field) => {
+      const value = form[field].trim();
+      if (field === "email") return !/^\S+@\S+\.\S+$/.test(value);
+      return value.length < CONTACT_LIMITS[field].min;
+    });
+  }
+
+  function showInvalidFields(fields: Field[]) {
+    setInvalidFields(fields);
+    document.getElementById(fields[0])?.focus();
+  }
+
+  function getFieldProps(field: Field) {
+    const isInvalid = invalidFields.includes(field);
+    const descriptions = [
+      isInvalid && fieldErrorId(field),
+      field === "message" && fieldHintId(field),
+    ].filter(Boolean);
+
+    return {
+      id: field,
+      name: field,
+      value: form[field],
+      onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+        setForm({ ...form, [field]: e.target.value });
+        setInvalidFields(invalidFields.filter((invalid) => invalid !== field));
+      },
+      required: true,
+      maxLength: CONTACT_LIMITS[field].max,
+      "aria-invalid": isInvalid || undefined,
+      "aria-describedby": descriptions.join(" ") || undefined,
+      className: inputClasses,
+    };
+  }
+
+  const getFieldError = (field: Field) =>
+    invalidFields.includes(field) ? t(`form.validation.${field}`) : undefined;
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    // Validação mínima no cliente para evitar 400 do backend
-    if (form.name.trim().length < 2) {
-      toast.error(t('form.validation.name'));
+    if (isPending) return;
+
+    const invalid = getInvalidFields();
+    if (invalid.length > 0) {
+      showInvalidFields(invalid);
       return;
     }
-    if (!/\S+@\S+\.\S+/.test(form.email)) {
-      toast.error(t('form.validation.email'));
-      return;
-    }
-    if (form.message.trim().length < 10) {
-      toast.error(t('form.validation.message'));
+
+    if (TURNSTILE_SITE_KEY && !captchaToken) {
+      toast.error(t(isCaptchaUnavailable ? 'form.captchaUnavailable' : 'form.captcha'));
       return;
     }
 
@@ -48,24 +108,32 @@ export function Contact() {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, captchaToken }),
       });
 
-      const data = await response.json().catch(() => ({}));
+      if (response.status === 400) {
+        const { fields = [] } = await response.json();
+        const invalid = FIELDS.filter((field) => fields.includes(field));
+        if (invalid.length > 0) {
+          showInvalidFields(invalid);
+          return;
+        }
+      }
 
       if (!response.ok) {
-        const msg = data?.error || t('form.error');
-        const details = data?.details ? JSON.stringify(data.details) : null;
-        toast.error(details ? `${msg}: ${details}` : msg);
+        toast.error(t(ERROR_KEYS[response.status] ?? 'form.error'));
         return;
       }
 
       toast.success(t('form.success'));
-      setForm({ name: "", email: "", message: "" });
-    } catch (err) {
+      setForm(EMPTY_FORM);
+    } catch {
       toast.error(t('form.error'));
     } finally {
       setIsPending(false);
+      setCaptchaToken("");
+      setIsCaptchaUnavailable(false);
+      setCaptchaAttempt((attempt) => attempt + 1);
     }
   }
 
@@ -87,7 +155,7 @@ export function Contact() {
           >
             <div className="space-y-6">
               <h3 className="text-xl font-bold tracking-tight text-foreground">
-                Informações de Contato
+                {t('info')}
               </h3>
               <div className="space-y-5">
                 <a
@@ -98,7 +166,7 @@ export function Contact() {
                     <Mail className="size-5" />
                   </span>
                   <div className="flex flex-col">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground/60">Email</span>
+                    <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Email</span>
                     {personalInfo.social.email}
                   </div>
                 </a>
@@ -112,7 +180,7 @@ export function Contact() {
                     <GitHubIcon className="size-5" />
                   </span>
                   <div className="flex flex-col">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground/60">GitHub</span>
+                    <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">GitHub</span>
                     /{personalInfo.social.github.split("/").pop()}
                   </div>
                 </a>
@@ -126,7 +194,7 @@ export function Contact() {
                     <LinkedInIcon className="size-5" />
                   </span>
                   <div className="flex flex-col">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground/60">LinkedIn</span>
+                    <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">LinkedIn</span>
                     /{personalInfo.social.linkedin.split("/").pop()}
                   </div>
                 </a>
@@ -139,34 +207,54 @@ export function Contact() {
             initial="hidden"
             animate={isInView ? "visible" : "hidden"}
             onSubmit={handleSubmit}
+            noValidate
             className="space-y-4 rounded-lg border border-border/40 bg-background/30 p-8 backdrop-blur-sm"
           >
-            <Input
-              placeholder={t('form.name')}
-              value={form.name}
-              onChange={(e) => setForm({ ...form, name: e.target.value })}
-              required
-              className={inputClasses}
+            <FormField id="name" label={t('form.name')} error={getFieldError("name")}>
+              <Input {...getFieldProps("name")} autoComplete="name" />
+            </FormField>
+            <FormField id="email" label={t('form.email')} error={getFieldError("email")}>
+              <Input {...getFieldProps("email")} type="email" autoComplete="email" />
+            </FormField>
+            <FormField
+              id="message"
+              label={t('form.message')}
+              error={getFieldError("message")}
+              hint={`${form.message.length}/${CONTACT_LIMITS.message.max}`}
+            >
+              <Textarea
+                {...getFieldProps("message")}
+                rows={5}
+                className={cn(inputClasses, "h-auto resize-none")}
+              />
+            </FormField>
+            <input
+              type="text"
+              name="website"
+              value={form.website}
+              onChange={(e) => setForm({ ...form, website: e.target.value })}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="hidden"
             />
-            <Input
-              type="email"
-              placeholder={t('form.email')}
-              value={form.email}
-              onChange={(e) => setForm({ ...form, email: e.target.value })}
-              required
-              className={inputClasses}
-            />
-            <Textarea
-              placeholder={t('form.message')}
-              value={form.message}
-              onChange={(e) => setForm({ ...form, message: e.target.value })}
-              required
-              rows={5}
-              className={cn(inputClasses, "resize-none h-auto")}
-            />
+            {TURNSTILE_SITE_KEY && isInView && (
+              <Turnstile
+                key={captchaAttempt}
+                siteKey={TURNSTILE_SITE_KEY}
+                onToken={setCaptchaToken}
+                onError={handleCaptchaError}
+              />
+            )}
+            {isCaptchaUnavailable && !captchaToken && (
+              <p role="alert" className="text-sm text-destructive">
+                {t('form.captchaUnavailable')}
+              </p>
+            )}
             <Button
               type="submit"
               disabled={isPending}
+              focusableWhenDisabled
               className="h-12 w-full rounded-md font-bold tracking-wide shadow-lg shadow-primary/5 transition-all hover:scale-[1.01] active:scale-98"
             >
               {isPending ? (
